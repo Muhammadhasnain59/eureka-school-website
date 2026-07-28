@@ -1,46 +1,73 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { Crest } from "@/components/shared/Crest";
-
-const HERO_CARDS = [
-  { title: "Programs", cta: "Browse Programs", href: "/programs", blurb: "Play Group through Primary." },
-  { title: "Admissions", cta: "Apply Now", href: "/admissions", blurb: "Enrolment open for 2026–27." },
-  { title: "About Us", cta: "Learn More", href: "/about", blurb: "Iman · Ilm · Ihsan." },
-];
+import { ArrowRight, BookOpen, Sparkles, GraduationCap, ShieldCheck, HeartHandshake } from "lucide-react";
 
 export function Hero() {
   return (
-    <section className="relative px-6 pb-2 pt-14 text-center">
-      <div
-        className="pointer-events-none absolute inset-0 opacity-5"
-        style={{ background: "radial-gradient(circle at 50% 0%, #9c2b3d 0%, transparent 60%)" }}
-      />
-      <span className="text-[12.5px] font-bold uppercase tracking-widest text-maroon">
-        Admissions Open · Play Group to Primary
-      </span>
-      <h1 className="mx-auto mt-3 max-w-2xl font-display text-4xl font-bold text-navy sm:text-5xl">
-        An Initiative for an Educational Renaissance
-      </h1>
-      <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-inkSoft">
-        Where faith inspires excellence through knowledge — Iman, Ilm, and Ihsan at the heart of every lesson.
-      </p>
+    <section className="relative overflow-hidden bg-gradient-to-br from-[#12233f] via-[#0a1626] to-[#12233f] text-white py-20 px-6 sm:px-8 lg:px-12 shadow-inner">
+      {/* Background glow and subtle Islamic geometric pattern accent */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#b8924f]/20 via-transparent to-transparent pointer-events-none"></div>
 
-      <div className="relative mx-auto mt-10 grid max-w-4xl grid-cols-1 gap-6 sm:grid-cols-3">
-        {HERO_CARDS.map((c) => (
-          <div key={c.title} className="text-center">
-            <h3 className="mb-3.5 font-display text-lg text-navy">{c.title}</h3>
-            <div className="mb-3.5 flex h-32 items-center justify-center rounded-md border border-border bg-gradient-to-br from-navy to-navyDeep">
-              <Crest size={54} />
+      <div className="relative z-10 max-w-5xl mx-auto text-center space-y-6">
+        {/* Top Admissions Badge */}
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-extrabold bg-[#b8924f]/20 text-[#b8924f] border border-[#b8924f]/40 uppercase tracking-widest shadow-sm">
+          <Sparkles className="w-3.5 h-3.5 text-[#b8924f]" /> ADMISSIONS OPEN · PLAY GROUP TO PRIMARY
+        </div>
+
+        {/* Main Headline */}
+        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight font-display text-white leading-tight">
+          An Initiative for an <span className="text-[#b8924f]">Educational Renaissance</span>
+        </h1>
+
+        {/* Subtitle */}
+        <p className="mx-auto max-w-2xl text-base sm:text-lg text-slate-300 font-medium leading-relaxed">
+          Where faith inspires excellence through knowledge — <strong className="text-white">Iman, Ilm, and Ihsan</strong> at the heart of every lesson. Deen + Dunya curriculum with Bookless Learning.
+        </p>
+
+        {/* Call to Action Buttons */}
+        <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
+          <Link
+            href="/worksheets"
+            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#b8924f] hover:bg-[#a37f3f] text-white text-sm font-bold shadow-lg transition-all hover:scale-105"
+          >
+            <BookOpen className="w-4 h-4" /> Explore Learning Hub & Worksheets <ArrowRight className="w-4 h-4" />
+          </Link>
+          <Link
+            href="/admissions"
+            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#9c2b3d] hover:bg-[#852332] text-white text-sm font-bold shadow-lg transition-all hover:scale-105"
+          >
+            <GraduationCap className="w-4 h-4" /> Apply for Admission 2026–27
+          </Link>
+        </div>
+
+        {/* Key Highlight Badges Grid */}
+        <div className="pt-12 grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-4xl mx-auto text-left">
+          <div className="p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm space-y-2">
+            <div className="flex items-center gap-2 text-[#b8924f] font-bold text-sm">
+              <ShieldCheck className="w-4 h-4" /> Bookless Learning
             </div>
-            <p className="mb-3 text-sm text-inkSoft">{c.blurb}</p>
-            <Link
-              href={c.href}
-              className="inline-flex items-center gap-1.5 rounded border-[1.5px] border-maroon px-4 py-2 text-sm font-bold text-maroon hover:bg-maroon hover:text-ivory"
-            >
-              {c.cta} <ArrowRight size={14} />
-            </Link>
+            <p className="text-xs text-slate-300 leading-relaxed">
+              Organised digital resources reduce textbook weight (*A Lighter Bag, A Healthier Child*).
+            </p>
           </div>
-        ))}
+
+          <div className="p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm space-y-2">
+            <div className="flex items-center gap-2 text-rose-300 font-bold text-sm">
+              <GraduationCap className="w-4 h-4" /> Deen + Dunya Focus
+            </div>
+            <p className="text-xs text-slate-300 leading-relaxed">
+              Core academics integrated with Quranic character, Akhlaq, and moral responsibility.
+            </p>
+          </div>
+
+          <div className="p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm space-y-2">
+            <div className="flex items-center gap-2 text-emerald-400 font-bold text-sm">
+              <HeartHandshake className="w-4 h-4" /> Beyond Memorisation
+            </div>
+            <p className="text-xs text-slate-300 leading-relaxed">
+              Cognitive inquiry: Students learn *how* to think, not merely *what* to think.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
   );

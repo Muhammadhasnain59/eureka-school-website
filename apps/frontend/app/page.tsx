@@ -1,15 +1,19 @@
 import { Hero } from "@/components/home/Hero";
-import { FeaturedPair } from "@/components/home/FeaturedPair";
-import { BlogStrip } from "@/components/home/BlogStrip";
-import { DownloadBanner } from "@/components/home/DownloadBanner";
+import { PillarsSection } from "@/components/home/PillarsSection";
+import { EurekaAdvantage } from "@/components/home/EurekaAdvantage";
+import { LearningHabits } from "@/components/home/LearningHabits";
+import { SubjectShowcase } from "@/components/home/SubjectShowcase";
+import { AdmissionCtaBanner } from "@/components/home/AdmissionCtaBanner";
 
 export default function HomePage() {
   return (
-    <>
+    <main className="min-h-screen bg-[#faf7ef]">
       <Hero />
-      <FeaturedPair />
-      <BlogStrip />
-      <DownloadBanner />
-    </>
+      <PillarsSection />
+      <EurekaAdvantage />
+      <LearningHabits />
+      <SubjectShowcase />
+      <AdmissionCtaBanner />
+    </main>
   );
 }
