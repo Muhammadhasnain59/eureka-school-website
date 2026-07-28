@@ -14,16 +14,23 @@ import {
   ArrowRight,
   ArrowLeft,
   Sparkles,
-  ShieldCheck,
-  Building,
-  CreditCard,
   Percent,
 } from "lucide-react";
 import Link from "next/link";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
 
-const PROGRAMS_DATA = [
+interface ProgramItem {
+  id: "Play Group" | "Nursery" | "Prep" | "Primary";
+  name: string;
+  age: string;
+  tuition: number;
+  digitalFee: number;
+  desc: string;
+  color: string;
+}
+
+const PROGRAMS_DATA: ProgramItem[] = [
   {
     id: "Play Group",
     name: "Play Group",
@@ -66,8 +73,8 @@ const ONE_TIME_ADMISSION_FEE = 15000;
 
 export default function AdmissionsPage() {
   const [step, setStep] = useState(1);
-  const [selectedProgram, setSelectedProgram] = useState(PROGRAMS_DATA[1]); // Default Nursery
-  const [siblings, setSiblings] = useState(0); // 0, 1, or 2+
+  const [selectedProgram, setSelectedProgram] = useState<ProgramItem>(PROGRAMS_DATA[1]);
+  const [siblings, setSiblings] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submissionSuccess, setSubmissionSuccess] = useState<{ id: string } | null>(null);
 
@@ -86,7 +93,6 @@ export default function AdmissionsPage() {
 
   const watchProgram = watch("program");
 
-  // Fee calculation math
   const currentProgram = PROGRAMS_DATA.find((p) => p.id === watchProgram) || selectedProgram;
   const siblingDiscountRate = siblings === 1 ? 0.15 : siblings >= 2 ? 0.25 : 0;
   const discountedTuition = currentProgram.tuition * (1 - siblingDiscountRate);
@@ -142,18 +148,20 @@ export default function AdmissionsPage() {
             ].map((s) => (
               <div key={s.num} className="flex items-center gap-2 shrink-0">
                 <div
-                  className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-colors ${step === s.num
+                  className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-colors ${
+                    step === s.num
                       ? "bg-[#9c2b3d] text-white"
                       : step > s.num
-                        ? "bg-[#12233f] text-white"
-                        : "bg-slate-100 text-slate-400"
-                    }`}
+                      ? "bg-[#12233f] text-white"
+                      : "bg-slate-100 text-slate-400"
+                  }`}
                 >
                   {step > s.num ? <CheckCircle className="w-4 h-4" /> : s.num}
                 </div>
                 <span
-                  className={`text-xs font-semibold hidden sm:inline ${step === s.num ? "text-[#9c2b3d]" : "text-slate-500"
-                    }`}
+                  className={`text-xs font-semibold hidden sm:inline ${
+                    step === s.num ? "text-[#9c2b3d]" : "text-slate-500"
+                  }`}
                 >
                   {s.label}
                 </span>
@@ -323,20 +331,22 @@ export default function AdmissionsPage() {
                         setSelectedProgram(prog);
                         setValue("program", prog.id);
                       }}
-                      className={`p-5 rounded-2xl border-2 cursor-pointer transition-all space-y-3 ${watchProgram === prog.id
+                      className={`p-5 rounded-2xl border-2 cursor-pointer transition-all space-y-3 ${
+                        watchProgram === prog.id
                           ? "border-[#9c2b3d] bg-rose-50/50 shadow-md"
                           : "border-slate-200 bg-white hover:border-slate-300"
-                        }`}
+                      }`}
                     >
                       <div className="flex items-center justify-between">
                         <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${prog.color}`}>
                           {prog.age}
                         </span>
                         <div
-                          className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${watchProgram === prog.id
+                          className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
+                            watchProgram === prog.id
                               ? "border-[#9c2b3d] bg-[#9c2b3d] text-white"
                               : "border-slate-300"
-                            }`}
+                          }`}
                         >
                           {watchProgram === prog.id && <CheckCircle className="w-3.5 h-3.5" />}
                         </div>
@@ -394,10 +404,11 @@ export default function AdmissionsPage() {
                         key={s.count}
                         type="button"
                         onClick={() => setSiblings(s.count)}
-                        className={`p-3 rounded-xl border text-xs font-bold transition-all ${siblings === s.count
+                        className={`p-3 rounded-xl border text-xs font-bold transition-all ${
+                          siblings === s.count
                             ? "border-[#9c2b3d] bg-[#9c2b3d] text-white shadow-sm"
                             : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
-                          }`}
+                        }`}
                       >
                         {s.label}
                       </button>
