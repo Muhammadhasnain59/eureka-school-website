@@ -1,0 +1,88 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model AdmissionsInquiry {
+  id         String   @id @default(uuid())
+  childName  String
+  parentName String
+  phone      String
+  email      String
+  program    String   // Play Group / Nursery / Prep / Primary
+  message    String?
+  createdAt  DateTime @default(now())
+
+  @@map("admissions_inquiries")
+}
+
+model ContactMessage {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  subject   String?
+  message   String
+  createdAt DateTime @default(now())
+
+  @@map("contact_messages")
+}
+
+model Subject {
+  id          String          @id @default(uuid())
+  name        String
+  slug        String          @unique
+  icon        String
+  description String
+  color       String
+  categories  TopicCategory[]
+  createdAt   DateTime        @default(now())
+
+  @@map("subjects")
+}
+
+model Grade {
+  id          String          @id @default(uuid())
+  name        String
+  slug        String          @unique
+  levelNumber Int             @default(0)
+  categories  TopicCategory[]
+  createdAt   DateTime        @default(now())
+
+  @@map("grades")
+}
+
+model TopicCategory {
+  id            String          @id @default(uuid())
+  title         String
+  slug          String          @unique
+  description   String
+  resourceCount Int             @default(0)
+  subjectId     String
+  subject       Subject         @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  gradeId       String?
+  grade         Grade?          @relation(fields: [gradeId], references: [id], onDelete: SetNull)
+  worksheets    WorksheetItem[]
+  createdAt     DateTime        @default(now())
+
+  @@map("topic_categories")
+}
+
+model WorksheetItem {
+  id            String        @id @default(uuid())
+  title         String
+  slug          String        @unique
+  pdfUrl        String
+  fileSize      String        // e.g. "1.2 MB"
+  pageCount     Int           @default(1)
+  difficulty    String        // Beginner / Intermediate / Advanced
+  hasAnswerKey  Boolean       @default(true)
+  categoryId    String
+  topicCategory TopicCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  createdAt     DateTime      @default(now())
+
+  @@map("worksheet_items")
+}

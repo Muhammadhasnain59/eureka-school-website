@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy: #12233f;
+  --navy-deep: #0a1626;
+  --maroon: #9c2b3d;
+  --maroon-dark: #7a1f2e;
+  --gold: #b8924f;
+  --ivory: #faf7ef;
+  --ivory-warm: #f2ead8;
+  --ink: #1c2430;
+  --ink-soft: #5b6373;
+  --border: #e4dcc8;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--ivory);
+  color: var(--ink);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--maroon);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

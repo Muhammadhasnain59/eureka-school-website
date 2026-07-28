@@ -1,0 +1,19 @@
+{
+  "name": "eureka-school-system-monorepo",
+  "private": true,
+  "scripts": {
+    "dev": "turbo dev",
+    "dev:frontend": "pnpm --filter @eureka/frontend dev",
+    "dev:backend": "pnpm --filter @eureka/backend dev",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "db:generate": "pnpm --filter @eureka/database db:generate",
+    "db:migrate": "pnpm --filter @eureka/database db:migrate",
+    "db:studio": "pnpm --filter @eureka/database db:studio"
+  },
+  "devDependencies": {
+    "turbo": "^2.4.0",
+    "typescript": "^5.5.3"
+  },
+  "packageManager": "pnpm@10.28.1"
+}
