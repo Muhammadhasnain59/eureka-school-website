@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { Crest } from "@/components/shared/Crest";
 
 const HERO_CARDS = [
-  { title: "Programs", cta: "Browse Programs", href: "/programs", blurb: "Play Group through Primary." },
+  { title: "Programs", cta: "Browse Programs", href: "/programs", blurb: "Montessori through Grade 10." },
   { title: "Admissions", cta: "Apply Now", href: "/admissions", blurb: "Enrolment open for 2026–27." },
   { title: "About Us", cta: "Learn More", href: "/about", blurb: "Iman · Ilm · Ihsan." },
 ];
@@ -16,7 +16,7 @@ export function Hero() {
         style={{ background: "radial-gradient(circle at 50% 0%, #9c2b3d 0%, transparent 60%)" }}
       />
       <span className="text-[12.5px] font-bold uppercase tracking-widest text-maroon">
-        Admissions Open · Play Group to Primary
+        Admissions Open · Montessori to Grade 10
       </span>
       <h1 className="mx-auto mt-3 max-w-2xl font-display text-4xl font-bold text-navy sm:text-5xl">
         An Initiative for an Educational Renaissance

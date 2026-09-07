@@ -56,6 +56,16 @@ export function MobileNav({ open, onNavigate }: MobileNavProps) {
           {item.label}
         </Link>
       ))}
+
+      <div className="p-4 border-t border-ivory/10">
+        <Link
+          href="/login"
+          onClick={onNavigate}
+          className="block w-full py-2.5 text-center text-xs font-bold text-navy bg-gold rounded hover:bg-amber-400 transition-colors"
+        >
+          Portal Login
+        </Link>
+      </div>
     </div>
   );
 }

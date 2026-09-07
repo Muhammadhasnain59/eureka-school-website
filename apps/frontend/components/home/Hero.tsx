@@ -10,7 +10,7 @@ export function Hero() {
       <div className="relative z-10 max-w-5xl mx-auto text-center space-y-6">
         {/* Top Admissions Badge */}
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-extrabold bg-[#b8924f]/20 text-[#b8924f] border border-[#b8924f]/40 uppercase tracking-widest shadow-sm">
-          <Sparkles className="w-3.5 h-3.5 text-[#b8924f]" /> ADMISSIONS OPEN · PLAY GROUP TO PRIMARY
+          <Sparkles className="w-3.5 h-3.5 text-[#b8924f]" /> ADMISSIONS OPEN · MONTESSORI TO GRADE 10
         </div>
 
         {/* Main Headline */}
