@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Fraunces, Inter } from "next/font/google";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
+import { SiteLayoutWrapper } from "@/components/layout/SiteLayoutWrapper";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -22,16 +21,14 @@ export const metadata: Metadata = {
     template: "%s | Eureka School System",
   },
   description:
-    "Where faith inspires excellence through knowledge. Admissions open for Play Group, Nursery, Prep, and Primary.",
+    "Where faith inspires excellence through knowledge. Admissions open for Montessori, Play Group, Nursery, Prep, and Grades 1 through 10.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${fraunces.variable} ${inter.variable}`}>
       <body className="font-body">
-        <Header />
-        <main>{children}</main>
-        <Footer />
+        <SiteLayoutWrapper>{children}</SiteLayoutWrapper>
       </body>
     </html>
   );

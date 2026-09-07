@@ -7,13 +7,195 @@ generator client {
   provider = "prisma-client-js"
 }
 
+enum Role {
+  ADMIN
+  STAFF
+  PARENT
+}
+
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+  LATE
+  LEAVE
+}
+
+enum NoticeAudience {
+  ALL
+  STAFF
+  PARENT
+}
+
+model User {
+  id             String    @id @default(uuid())
+  email          String    @unique
+  passwordHash   String
+  name           String
+  role           Role      @default(PARENT)
+  campusId       String?
+  campus         Campus?   @relation(fields: [campusId], references: [id])
+  staffProfile   Staff?
+  children       Student[] @relation("ParentChildren")
+  noticesCreated Notice[]
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@map("users")
+}
+
+model Campus {
+  id        String        @id @default(uuid())
+  name      String
+  code      String        @unique
+  address   String?
+  phone     String?
+  users     User[]
+  classes   SchoolClass[]
+  students  Student[]
+  staff     Staff[]
+  notices   Notice[]
+  createdAt DateTime      @default(now())
+
+  @@map("campuses")
+}
+
+model SchoolClass {
+  id                 String              @id @default(uuid())
+  name               String
+  code               String
+  levelOrder         Int                 @default(0)
+  campusId           String?
+  campus             Campus?             @relation(fields: [campusId], references: [id])
+  sections           Section[]
+  students           Student[]
+  studentAttendances StudentAttendance[]
+  createdAt          DateTime            @default(now())
+
+  @@map("school_classes")
+}
+
+model Section {
+  id                 String              @id @default(uuid())
+  name               String
+  classId            String
+  schoolClass        SchoolClass         @relation(fields: [classId], references: [id], onDelete: Cascade)
+  students           Student[]
+  studentAttendances StudentAttendance[]
+  createdAt          DateTime            @default(now())
+
+  @@map("sections")
+}
+
+model Student {
+  id            String              @id @default(uuid())
+  admissionNo   String              @unique
+  name          String
+  gender        String?
+  dob           DateTime?
+  campusId      String
+  campus        Campus              @relation(fields: [campusId], references: [id])
+  classId       String
+  schoolClass   SchoolClass         @relation(fields: [classId], references: [id])
+  sectionId     String?
+  section       Section?            @relation(fields: [sectionId], references: [id])
+  parentUserId  String?
+  parentUser    User?               @relation("ParentChildren", fields: [parentUserId], references: [id])
+  parentContact String?
+  attendance    StudentAttendance[]
+  results       ExamResult[]
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
+
+  @@map("students")
+}
+
+model Staff {
+  id          String            @id @default(uuid())
+  employeeId  String            @unique
+  name        String
+  designation String
+  phone       String?
+  email       String?
+  campusId    String
+  campus      Campus            @relation(fields: [campusId], references: [id])
+  userId      String?           @unique
+  user        User?             @relation(fields: [userId], references: [id])
+  attendance  StaffAttendance[]
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+
+  @@map("staff")
+}
+
+model StaffAttendance {
+  id        String           @id @default(uuid())
+  staffId   String
+  staff     Staff            @relation(fields: [staffId], references: [id], onDelete: Cascade)
+  campusId  String
+  date      DateTime
+  status    AttendanceStatus @default(PRESENT)
+  remarks   String?
+  createdAt DateTime         @default(now())
+
+  @@unique([staffId, date])
+  @@map("staff_attendance")
+}
+
+model StudentAttendance {
+  id          String           @id @default(uuid())
+  studentId   String
+  student     Student          @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  campusId    String
+  classId     String
+  schoolClass SchoolClass      @relation(fields: [classId], references: [id])
+  sectionId   String?
+  section     Section?         @relation(fields: [sectionId], references: [id])
+  date        DateTime
+  status      AttendanceStatus @default(PRESENT)
+  remarks     String?
+  createdAt   DateTime         @default(now())
+
+  @@unique([studentId, date])
+  @@map("student_attendance")
+}
+
+model ExamResult {
+  id            String   @id @default(uuid())
+  studentId     String
+  student       Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  term          String
+  subjectName   String
+  totalMarks    Float    @default(100)
+  obtainedMarks Float
+  percentage    Float
+  grade         String
+  remarks       String?
+  createdAt     DateTime @default(now())
+
+  @@map("exam_results")
+}
+
+model Notice {
+  id        String         @id @default(uuid())
+  title     String
+  content   String
+  audience  NoticeAudience @default(ALL)
+  campusId  String?
+  campus    Campus?        @relation(fields: [campusId], references: [id])
+  authorId  String?
+  author    User?          @relation(fields: [authorId], references: [id])
+  createdAt DateTime       @default(now())
+
+  @@map("notices")
+}
+
 model AdmissionsInquiry {
   id         String   @id @default(uuid())
   childName  String
   parentName String
   phone      String
   email      String
-  program    String   // Play Group / Nursery / Prep / Primary
+  program    String
   message    String?
   createdAt  DateTime @default(now())
 
@@ -76,9 +258,9 @@ model WorksheetItem {
   title         String
   slug          String        @unique
   pdfUrl        String
-  fileSize      String        // e.g. "1.2 MB"
+  fileSize      String
   pageCount     Int           @default(1)
-  difficulty    String        // Beginner / Intermediate / Advanced
+  difficulty    String
   hasAnswerKey  Boolean       @default(true)
   categoryId    String
   topicCategory TopicCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)

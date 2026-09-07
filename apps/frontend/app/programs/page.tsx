@@ -10,8 +10,8 @@ export default function ProgramsPage() {
       <span className="text-[12.5px] font-bold uppercase tracking-widest text-maroon">Programs</span>
       <h1 className="mt-2 font-display text-3xl text-navy">By age group</h1>
       <p className="mt-4 max-w-xl text-[15.5px] leading-relaxed text-inkSoft">
-        Eureka welcomes students from Play Group through Primary, with a curriculum designed to grow with every
-        stage of early childhood.
+        Eureka welcomes students from Montessori through Grade 10, with a curriculum designed to grow with every
+        stage of early childhood, primary, and secondary education.
       </p>
       <div className="mt-6 flex flex-wrap gap-2.5">
         {PROGRAMS.map((p) => (

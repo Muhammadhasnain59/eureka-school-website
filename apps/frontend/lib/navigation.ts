@@ -23,7 +23,14 @@ export const NAV_MEGA: NavMegaItem[] = [
     label: "Programs",
     href: "/programs",
     columns: [
-      { heading: "By Age Group", links: ["Play Group", "Nursery", "Prep", "Primary"] },
+      {
+        heading: "Early Years & Montessori",
+        links: ["Montessori", "Play Group", "Nursery", "Prep / KG"],
+      },
+      {
+        heading: "Primary & Secondary",
+        links: ["Primary (Grades 1–5)", "Middle School (Grades 6–8)", "Secondary (Grades 9–10)"],
+      },
       {
         heading: "Program Highlights",
         links: ["Bookless Learning", "Islamic Character", "Cognitive Development", "Future-Ready Skills"],
@@ -35,7 +42,16 @@ export const NAV_MEGA: NavMegaItem[] = [
     href: "/academics",
     columns: [
       {
-        heading: "Core Academics",
+        heading: "Class Levels",
+        links: [
+          "Montessori & Preschool",
+          "Primary School (Grades 1–5)",
+          "Middle School (Grades 6–8)",
+          "Secondary School (Grades 9–10)",
+        ],
+      },
+      {
+        heading: "Core Curriculum",
         links: ["English", "Mathematics", "Science", "Urdu", "Islamiyat", "Computer Science"],
       },
       {
@@ -77,10 +93,21 @@ export const NAV_SIMPLE: NavSimpleItem[] = [
 ];
 
 export const FOOTER_COLUMNS: NavColumn[] = [
-  { heading: "Programs", links: ["Play Group", "Nursery", "Prep", "Primary"] },
+  {
+    heading: "Programs",
+    links: ["Montessori", "Play Group", "Nursery", "Prep / KG", "Primary (Grades 1–5)", "Secondary (Grades 6–10)"],
+  },
   { heading: "About", links: ["Our Philosophy", "Iman · Ilm · Ihsan", "The Eureka Advantage", "The Eureka Child"] },
   { heading: "Resources", links: ["Worksheets & Hub", "Academics", "Admissions", "Blog"] },
   { heading: "Other", links: ["Privacy", "Terms of Use", "FAQs", "Contact Us"] },
 ];
 
-export const PROGRAMS = ["Play Group", "Nursery", "Prep", "Primary"] as const;
+export const PROGRAMS = [
+  "Montessori",
+  "Play Group",
+  "Nursery",
+  "Prep / KG",
+  "Primary (Grades 1–5)",
+  "Middle School (Grades 6–8)",
+  "Secondary (Grades 9–10)",
+] as const;
