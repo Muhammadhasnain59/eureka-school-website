@@ -1,0 +1,83 @@
+<svg
+  width="400"
+  height="400"
+  viewBox="0 0 400 400"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <defs>
+    <path id="logo-text-arc" d="M 50 200 A 150 150 0 1 1 350 200" />
+  </defs>
+
+  {/* Outer Crimson Border */}
+  <circle cx="200" cy="200" r="192" stroke="#8b1d2c" stroke-width="7" fill="white" />
+  <circle cx="200" cy="200" r="183" stroke="#8b1d2c" stroke-width="2" fill="none" />
+
+  {/* Inner Navy Border */}
+  <circle cx="200" cy="200" r="172" stroke="#0f2b4c" stroke-width="5" fill="none" />
+
+  {/* Arched Text: KNOWLEDGE • FAITH • EXCELLENCE */}
+  <text fill="#0f2b4c" font-size="21" font-weight="800" font-family="serif" letter-spacing="3">
+    <textPath href="#logo-text-arc" startOffset="50%" text-anchor="middle">
+      KNOWLEDGE  •  FAITH  •  EXCELLENCE
+    </textPath>
+  </text>
+
+  {/* Crescent Moon */}
+  <path
+    d="M 194 62 A 12 12 0 1 0 206 62 A 9.5 9.5 0 1 1 194 62 Z"
+    fill="#8b1d2c"
+  />
+
+  {/* Center Dome Arch */}
+  <path
+    d="M 140 220 C 140 160 170 120 200 90 C 230 120 260 160 260 220 Z"
+    stroke="#0f2b4c"
+    stroke-width="7"
+    fill="none"
+    stroke-linecap="round"
+  />
+  <path
+    d="M 140 200 C 140 170 155 145 180 120 C 190 110 200 98 200 90 C 200 98 210 110 220 120 C 245 145 260 170 260 200"
+    stroke="#0f2b4c"
+    stroke-width="6"
+    fill="none"
+  />
+
+  {/* Center Emblem Calligraphy */}
+  <path
+    d="M 185 180 L 195 160 L 205 180 L 215 160 L 215 210 L 205 230 L 195 210 Z"
+    fill="#0f2b4c"
+  />
+  <polygon points="200,140 207,148 200,156 193,148" fill="#8b1d2c" />
+
+  {/* Open Book */}
+  <g fill="#0f2b4c">
+    <path d="M 120 230 C 150 225 180 235 200 250 C 180 240 150 235 120 240 Z" />
+    <path d="M 125 240 C 155 235 180 245 200 260 C 180 250 155 245 125 250 Z" />
+    <path d="M 130 250 C 160 245 180 255 200 270 C 180 260 160 255 130 260 Z" />
+
+    <path d="M 280 230 C 250 225 220 235 200 250 C 220 240 250 235 280 240 Z" />
+    <path d="M 275 240 C 245 235 220 245 200 260 C 220 250 245 245 275 250 Z" />
+    <path d="M 270 250 C 240 245 220 255 200 270 C 220 260 240 255 270 260 Z" />
+
+    <polygon points="197,248 200,285 203,248" />
+  </g>
+
+  {/* Bottom Crossed Swords */}
+  <g>
+    <path
+      d="M 110 350 C 130 340 160 330 200 310 C 250 280 300 240 330 190 C 310 230 260 270 200 300 C 160 320 130 330 110 340 Z"
+      fill="#0f2b4c"
+    />
+    <path d="M 105 340 L 120 360 L 110 370 L 95 350 Z" fill="#0f2b4c" />
+    <circle cx="100" cy="365" r="7" fill="#0f2b4c" />
+
+    <path
+      d="M 290 350 C 270 340 240 330 200 310 C 150 280 100 240 70 190 C 90 230 140 270 200 300 C 240 320 270 330 290 340 Z"
+      fill="#8b1d2c"
+    />
+    <path d="M 295 340 L 280 360 L 290 370 L 305 350 Z" fill="#8b1d2c" />
+    <circle cx="300" cy="365" r="7" fill="#8b1d2c" />
+  </g>
+</svg>

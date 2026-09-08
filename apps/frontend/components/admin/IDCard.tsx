@@ -1,8 +1,8 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
 import { Crest } from "@/components/shared/Crest";
-import { ShieldCheck, Phone, MapPin, User, QrCode } from "lucide-react";
+import { ShieldCheck, Phone, MapPin, User, QrCode, Camera } from "lucide-react";
 
 export interface IDCardData {
   id: string;
@@ -21,13 +21,37 @@ export interface IDCardData {
 interface IDCardProps {
   data: IDCardData;
   showBack?: boolean;
+  onPhotoUpload?: (id: string, photoUrl: string) => void;
 }
 
-export function IDCard({ data, showBack = false }: IDCardProps) {
+export function IDCard({ data, showBack = false, onPhotoUpload }: IDCardProps) {
   const isStudent = data.role === "STUDENT";
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file && onPhotoUpload) {
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        if (event.target?.result) {
+          onPhotoUpload(data.id, event.target.result as string);
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+  };
 
   return (
     <div className="w-[320px] h-[490px] bg-white rounded-3xl border-2 border-[#b8924f]/40 shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden flex flex-col justify-between relative shrink-0 print:shadow-none print:border-slate-400 print:break-inside-avoid">
+      {/* Invisible File Input for Photo Upload */}
+      <input
+        type="file"
+        ref={fileInputRef}
+        onChange={handleFileChange}
+        accept="image/*"
+        className="hidden"
+      />
+
       {/* Top Metallic Accent Bar */}
       <div className="h-1.5 bg-gradient-to-r from-[#12233f] via-[#b8924f] to-[#9c2b3d] w-full shrink-0" />
 
@@ -55,9 +79,9 @@ export function IDCard({ data, showBack = false }: IDCardProps) {
 
           {/* Photo & Profile Section */}
           <div className="p-4 flex-1 flex flex-col items-center justify-between text-center space-y-2">
-            {/* Avatar Frame with Status Badge */}
-            <div className="relative pt-1">
-              <div className="w-24 h-24 rounded-full ring-4 ring-[#b8924f]/30 border-2 border-white bg-white shadow-md flex items-center justify-center overflow-hidden">
+            {/* Avatar Frame with Status Badge & Upload Trigger */}
+            <div className="relative pt-1 group/photo">
+              <div className="w-24 h-24 rounded-full ring-4 ring-[#b8924f]/30 border-2 border-white bg-white shadow-md flex items-center justify-center overflow-hidden relative">
                 {data.avatarUrl ? (
                   <img src={data.avatarUrl} alt={data.name} className="w-full h-full object-cover" />
                 ) : (
@@ -65,7 +89,33 @@ export function IDCard({ data, showBack = false }: IDCardProps) {
                     <User className="w-12 h-12 text-slate-400" />
                   </div>
                 )}
+
+                {/* Upload Hover Overlay */}
+                {onPhotoUpload && (
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    className="absolute inset-0 bg-black/50 text-white flex flex-col items-center justify-center opacity-0 group-hover/photo:opacity-100 transition-opacity duration-200 print:hidden"
+                    title="Click to Upload Student Photo"
+                  >
+                    <Camera className="w-5 h-5 text-amber-300" />
+                    <span className="text-[8px] font-bold uppercase mt-0.5">Upload</span>
+                  </button>
+                )}
               </div>
+
+              {/* Upload Badge Button (Always visible on card edit mode) */}
+              {onPhotoUpload && (
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="absolute top-1 right-0 p-1.5 rounded-full bg-[#12233f] text-white shadow-md hover:bg-[#9c2b3d] transition-colors border border-white print:hidden"
+                  title="Upload / Change Photo"
+                >
+                  <Camera className="w-3.5 h-3.5 text-amber-300" />
+                </button>
+              )}
+
               <span
                 className={`absolute -bottom-1.5 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full text-[8px] font-black uppercase text-white shadow-sm border border-white/40 ${
                   isStudent

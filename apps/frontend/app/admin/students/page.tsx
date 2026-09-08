@@ -14,6 +14,7 @@ interface StudentItem {
   section: string;
   parentName: string;
   parentPhone: string;
+  avatarUrl?: string;
 }
 
 const SAMPLE_STUDENTS: StudentItem[] = [
@@ -90,6 +91,7 @@ export default function AdminStudentsPage() {
     section: "Green",
     parentName: "",
     parentPhone: "",
+    avatarUrl: "",
   });
 
   const filteredStudents = students.filter((s) => {
@@ -121,6 +123,7 @@ export default function AdminStudentsPage() {
       section: "Green",
       parentName: "",
       parentPhone: "",
+      avatarUrl: "",
     });
     setShowAddModal(false);
   };
