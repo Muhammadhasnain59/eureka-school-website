@@ -85,6 +85,17 @@ export default function AdminResultsPage() {
   const [results, setResults] = useState<StudentResultItem[]>(INITIAL_RESULTS);
   const [savedSuccess, setSavedSuccess] = useState(false);
 
+  const [maxMarks, setMaxMarks] = useState({
+    english: 100,
+    math: 100,
+    science: 100,
+    urdu: 100,
+    islamiyat: 100,
+  });
+
+  const totalMaxMarks =
+    maxMarks.english + maxMarks.math + maxMarks.science + maxMarks.urdu + maxMarks.islamiyat;
+
   const calculateGrade = (pct: number) => {
     if (pct >= 90) return "A+";
     if (pct >= 80) return "A";
@@ -93,15 +104,67 @@ export default function AdminResultsPage() {
     return "F";
   };
 
+  const handleMaxMarksChange = (field: keyof typeof maxMarks, value: number) => {
+    const validVal = Math.max(1, value);
+    const updatedMax = { ...maxMarks, [field]: validVal };
+    setMaxMarks(updatedMax);
+
+    const newTotalMax =
+      updatedMax.english + updatedMax.math + updatedMax.science + updatedMax.urdu + updatedMax.islamiyat;
+
+    setResults(
+      results.map((st) => {
+        const obtained = st.english + st.math + st.science + st.urdu + st.islamiyat;
+        const pct = (obtained / newTotalMax) * 100;
+        return {
+          ...st,
+          totalMarks: newTotalMax,
+          obtainedMarks: obtained,
+          percentage: parseFloat(pct.toFixed(1)),
+          grade: calculateGrade(pct),
+        };
+      })
+    );
+    setSavedSuccess(false);
+  };
+
+  const handleSetAllMaxMarks = (val: number) => {
+    const updatedMax = {
+      english: val,
+      math: val,
+      science: val,
+      urdu: val,
+      islamiyat: val,
+    };
+    setMaxMarks(updatedMax);
+    const newTotalMax = val * 5;
+
+    setResults(
+      results.map((st) => {
+        const obtained = st.english + st.math + st.science + st.urdu + st.islamiyat;
+        const pct = (obtained / newTotalMax) * 100;
+        return {
+          ...st,
+          totalMarks: newTotalMax,
+          obtainedMarks: obtained,
+          percentage: parseFloat(pct.toFixed(1)),
+          grade: calculateGrade(pct),
+        };
+      })
+    );
+    setSavedSuccess(false);
+  };
+
   const handleMarkChange = (id: string, field: "english" | "math" | "science" | "urdu" | "islamiyat", value: number) => {
     setResults(
       results.map((st) => {
         if (st.id !== id) return st;
         const updated = { ...st, [field]: value };
         const obtained = updated.english + updated.math + updated.science + updated.urdu + updated.islamiyat;
-        const pct = (obtained / updated.totalMarks) * 100;
+        const pct = (obtained / totalMaxMarks) * 100;
         return {
           ...updated,
+          totalMarks: totalMaxMarks,
           obtainedMarks: obtained,
           percentage: parseFloat(pct.toFixed(1)),
           grade: calculateGrade(pct),
@@ -216,11 +279,38 @@ export default function AdminResultsPage() {
 
       {/* Grade Sheet Table */}
       <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden space-y-4">
-        <div className="p-5 border-b border-slate-100 flex items-center justify-between">
-          <h3 className="font-bold font-display text-[#12233f] text-sm">
-            Subject Marksheet — {selectedClass} ({section}) — {examTerm}
-          </h3>
-          <span className="text-xs text-slate-500 font-mono">Total Subject Max Marks: 100 Each</span>
+        <div className="p-5 border-b border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h3 className="font-bold font-display text-[#12233f] text-sm">
+              Subject Marksheet — {selectedClass} ({section}) — {examTerm}
+            </h3>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Modify individual subject max marks below or use quick presets. Total Max Marks:{" "}
+              <strong className="text-[#9c2b3d] font-mono">{totalMaxMarks} Marks</strong>
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Quick Presets:</span>
+            {[50, 70, 80, 100].map((presetVal) => (
+              <button
+                key={presetVal}
+                type="button"
+                onClick={() => handleSetAllMaxMarks(presetVal)}
+                className={`px-2.5 py-1 rounded-lg text-xs font-bold font-mono transition-all border ${
+                  maxMarks.english === presetVal &&
+                  maxMarks.math === presetVal &&
+                  maxMarks.science === presetVal &&
+                  maxMarks.urdu === presetVal &&
+                  maxMarks.islamiyat === presetVal
+                    ? "bg-[#12233f] text-white border-[#12233f] shadow-xs"
+                    : "bg-[#faf7ef] text-slate-700 border-slate-200 hover:bg-slate-200"
+                }`}
+              >
+                {presetVal} Each
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="overflow-x-auto">
@@ -229,11 +319,93 @@ export default function AdminResultsPage() {
               <tr className="bg-[#12233f] text-white font-display">
                 <th className="p-4 font-bold">Admission No</th>
                 <th className="p-4 font-bold">Student Name</th>
-                <th className="p-3 font-bold text-center">English (100)</th>
-                <th className="p-3 font-bold text-center">Math (100)</th>
-                <th className="p-3 font-bold text-center">Science (100)</th>
-                <th className="p-3 font-bold text-center">Urdu (100)</th>
-                <th className="p-3 font-bold text-center">Islamiyat (100)</th>
+
+                {/* Dynamic Subject Max Mark Input Headers */}
+                <th className="p-3 font-bold text-center">
+                  <div className="flex flex-col items-center gap-1">
+                    <span>English</span>
+                    <div className="flex items-center gap-1 text-[10px] text-amber-300 font-normal">
+                      <span>Max:</span>
+                      <input
+                        type="number"
+                        min={1}
+                        max={500}
+                        value={maxMarks.english}
+                        onChange={(e) => handleMaxMarksChange("english", Number(e.target.value))}
+                        className="w-12 text-center bg-white/20 text-white font-mono font-bold rounded px-1 py-0.5 border border-white/40 focus:bg-white focus:text-slate-900 focus:outline-none"
+                      />
+                    </div>
+                  </div>
+                </th>
+
+                <th className="p-3 font-bold text-center">
+                  <div className="flex flex-col items-center gap-1">
+                    <span>Math</span>
+                    <div className="flex items-center gap-1 text-[10px] text-amber-300 font-normal">
+                      <span>Max:</span>
+                      <input
+                        type="number"
+                        min={1}
+                        max={500}
+                        value={maxMarks.math}
+                        onChange={(e) => handleMaxMarksChange("math", Number(e.target.value))}
+                        className="w-12 text-center bg-white/20 text-white font-mono font-bold rounded px-1 py-0.5 border border-white/40 focus:bg-white focus:text-slate-900 focus:outline-none"
+                      />
+                    </div>
+                  </div>
+                </th>
+
+                <th className="p-3 font-bold text-center">
+                  <div className="flex flex-col items-center gap-1">
+                    <span>Science</span>
+                    <div className="flex items-center gap-1 text-[10px] text-amber-300 font-normal">
+                      <span>Max:</span>
+                      <input
+                        type="number"
+                        min={1}
+                        max={500}
+                        value={maxMarks.science}
+                        onChange={(e) => handleMaxMarksChange("science", Number(e.target.value))}
+                        className="w-12 text-center bg-white/20 text-white font-mono font-bold rounded px-1 py-0.5 border border-white/40 focus:bg-white focus:text-slate-900 focus:outline-none"
+                      />
+                    </div>
+                  </div>
+                </th>
+
+                <th className="p-3 font-bold text-center">
+                  <div className="flex flex-col items-center gap-1">
+                    <span>Urdu</span>
+                    <div className="flex items-center gap-1 text-[10px] text-amber-300 font-normal">
+                      <span>Max:</span>
+                      <input
+                        type="number"
+                        min={1}
+                        max={500}
+                        value={maxMarks.urdu}
+                        onChange={(e) => handleMaxMarksChange("urdu", Number(e.target.value))}
+                        className="w-12 text-center bg-white/20 text-white font-mono font-bold rounded px-1 py-0.5 border border-white/40 focus:bg-white focus:text-slate-900 focus:outline-none"
+                      />
+                    </div>
+                  </div>
+                </th>
+
+                <th className="p-3 font-bold text-center">
+                  <div className="flex flex-col items-center gap-1">
+                    <span>Islamiyat</span>
+                    <div className="flex items-center gap-1 text-[10px] text-amber-300 font-normal">
+                      <span>Max:</span>
+                      <input
+                        type="number"
+                        min={1}
+                        max={500}
+                        value={maxMarks.islamiyat}
+                        onChange={(e) => handleMaxMarksChange("islamiyat", Number(e.target.value))}
+                        className="w-12 text-center bg-white/20 text-white font-mono font-bold rounded px-1 py-0.5 border border-white/40 focus:bg-white focus:text-slate-900 focus:outline-none"
+                      />
+                    </div>
+                  </div>
+                </th>
+
                 <th className="p-4 font-bold text-center">Total Obtained</th>
                 <th className="p-4 font-bold text-center">Percentage %</th>
                 <th className="p-4 font-bold text-center">Grade</th>
@@ -249,7 +421,7 @@ export default function AdminResultsPage() {
                   <td className="p-3 text-center">
                     <input
                       type="number"
-                      max={100}
+                      max={maxMarks.english}
                       min={0}
                       value={r.english}
                       onChange={(e) => handleMarkChange(r.id, "english", Number(e.target.value))}
@@ -259,7 +431,7 @@ export default function AdminResultsPage() {
                   <td className="p-3 text-center">
                     <input
                       type="number"
-                      max={100}
+                      max={maxMarks.math}
                       min={0}
                       value={r.math}
                       onChange={(e) => handleMarkChange(r.id, "math", Number(e.target.value))}
@@ -269,7 +441,7 @@ export default function AdminResultsPage() {
                   <td className="p-3 text-center">
                     <input
                       type="number"
-                      max={100}
+                      max={maxMarks.science}
                       min={0}
                       value={r.science}
                       onChange={(e) => handleMarkChange(r.id, "science", Number(e.target.value))}
@@ -279,7 +451,7 @@ export default function AdminResultsPage() {
                   <td className="p-3 text-center">
                     <input
                       type="number"
-                      max={100}
+                      max={maxMarks.urdu}
                       min={0}
                       value={r.urdu}
                       onChange={(e) => handleMarkChange(r.id, "urdu", Number(e.target.value))}
@@ -289,7 +461,7 @@ export default function AdminResultsPage() {
                   <td className="p-3 text-center">
                     <input
                       type="number"
-                      max={100}
+                      max={maxMarks.islamiyat}
                       min={0}
                       value={r.islamiyat}
                       onChange={(e) => handleMarkChange(r.id, "islamiyat", Number(e.target.value))}
